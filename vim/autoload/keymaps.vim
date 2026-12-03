@@ -46,3 +46,13 @@ export def CloseOtherBuffers()
         endif
     endfor
 enddef
+
+export def ToggleNumber()
+    if &number || &relativenumber
+        set nonumber
+        set norelativenumber
+    else
+        set number
+        set relativenumber
+    endif
+enddef

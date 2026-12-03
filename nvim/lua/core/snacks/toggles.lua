@@ -7,7 +7,6 @@ local function register()
 
   toggle.option("spell", { name = "Spelling" }):map("<Leader>us")
   toggle.option("wrap", { name = "Wrap" }):map("<Leader>uw")
-  toggle.option("relativenumber", { name = "Relative Number" }):map("<Leader>uL")
   toggle.diagnostics():map("<Leader>ud")
   toggle.line_number():map("<Leader>ul")
   toggle.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }):map("<Leader>uc")

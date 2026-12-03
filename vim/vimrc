@@ -32,8 +32,6 @@ set nobackup
 set noswapfile
 set novisualbell
 set nowritebackup
-set number
-set relativenumber
 set ruler
 set scrolloff=4
 set shiftwidth=4
@@ -180,6 +178,10 @@ nnoremap [q <Cmd>cprevious<CR>
 nnoremap ]q <Cmd>cnext<CR>
 nnoremap [l <Cmd>lprevious<CR>
 nnoremap ]l <Cmd>lnext<CR>
+nnoremap <Leader>qf <Cmd>copen<CR>
+nnoremap <Leader>qc <Cmd>cclose<CR>
+nnoremap <Leader>xl <Cmd>lopen<CR>
+nnoremap <Leader>xc <Cmd>lclose<CR>
 
 # Windows
 map <Leader>w <C-w>
@@ -198,5 +200,11 @@ nnoremap <Leader><Tab>] <Cmd>tablast<CR>
 nnoremap <Leader><Tab><Tab> <Cmd>tabnew<CR>
 nnoremap <Leader><Tab>c <Cmd>tabclose<CR>
 nnoremap <Leader><Tab>o <Cmd>tabonly<CR>
+
+# UI
+nnoremap <Leader>ul <Cmd>call <SID>K.ToggleNumber()<CR>
+nnoremap <Leader>ur <Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-l><CR>
+nnoremap <Leader>us <Cmd>set spell!<CR>
+nnoremap <Leader>uw <Cmd>set wrap!<CR>
 
 # }}}

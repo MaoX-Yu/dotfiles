@@ -21,8 +21,7 @@ local ffi = require("ffi")
 ---@field wp ffi.cdata* winpos_T C struct for window attributes
 ---@field display_tick? integer display tick
 ---@field signs? table<integer, mao.stc.sign_row> viewport signs indexed by line number
----@field num_fmt_abs? string format string for the absolute line number
----@field num_fmt_pad? string format string for right aligned numbers/blank cells
+---@field num_fmt? string format string for right aligned line numbers/blank cells
 ---@field nu? boolean @number
 ---@field rnu? boolean @relativenumber
 ---@field nuw? integer @numberwidth
@@ -199,8 +198,9 @@ local function refresh(data)
       largest = wininfo.height
     end
     local width = math.max(data.nuw - 1, #tostring(largest))
-    data.num_fmt_abs = "%%=%-" .. width .. "d "
-    data.num_fmt_pad = "%%=%" .. width .. "s "
+    -- Everything is padded to the same width so both the relative and the
+    -- absolute number end flush with the right edge of the column.
+    data.num_fmt = "%%=%" .. width .. "s "
   end
 
   data.fold_cells = nil
@@ -228,26 +228,25 @@ local function render_lnum(data)
     return ""
   end
 
-  local pad = data.num_fmt_pad --[[@as string]]
-  local abs = data.num_fmt_abs --[[@as string]]
+  local fmt = data.num_fmt --[[@as string]]
 
   if data.virtnum ~= 0 then
-    return string.format(pad, "")
+    return string.format(fmt, "")
   end
 
   if not data.nu then
-    return string.format(pad, data.relnum)
+    return string.format(fmt, data.relnum)
   end
 
   if not data.rnu then
-    return string.format(pad, data.lnum)
+    return string.format(fmt, data.lnum)
   end
 
   if data.relnum == 0 then
-    return string.format(abs, data.lnum)
+    return string.format(fmt, data.lnum)
   end
 
-  return string.format(pad, data.relnum)
+  return string.format(fmt, data.relnum)
 end
 
 ---Build the fold column piece.
