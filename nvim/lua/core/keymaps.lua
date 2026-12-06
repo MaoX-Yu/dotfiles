@@ -27,6 +27,14 @@ map("!", ",,", "_")
 map("!", ",.", "&")
 map("!", ",/", "*")
 
+-- Command line
+map("c", "<CR>", function()
+  if vim.fn.pumvisible() == 1 then
+    return "<C-y>"
+  end
+  return "<CR>"
+end, { expr = true })
+
 -- Close
 map({ "n", "t" }, "<C-q>", "<Cmd>close<CR>", { desc = "Close" })
 map("n", "q", function()
