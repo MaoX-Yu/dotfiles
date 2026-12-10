@@ -30,6 +30,7 @@ require("plugins.lint")
 require("plugins.rainbow-bracket")
 
 -- Editor
+require("plugins.leetcode")
 require("plugins.dap")
 require("plugins.diffs")
 require("plugins.gitsigns")

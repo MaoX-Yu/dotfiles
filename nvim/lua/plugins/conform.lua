@@ -8,6 +8,7 @@ P:add({
           formatters_by_ft = {
             ["lua"] = { "stylua" },
             ["go"] = { "goimports" },
+            ["rust"] = { "rustfmt" },
             ["markdown"] = { "prettier" },
             ["python"] = { "ruff_format" },
             ["vue"] = { "prettier" },

@@ -60,7 +60,7 @@ o.virtualedit = "block"
 o.wildmenu = true
 o.winblend = 0
 o.winborder = "rounded"
-o.wrap = false
+o.wrap = true
 
 -- Command map
 vim.cmd("cnoreabbrev bc bd")
