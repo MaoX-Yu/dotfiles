@@ -45,9 +45,22 @@ map("n", "q", function()
 end, { expr = true, desc = "Record macros" })
 
 -- Clear search and stop snippet with <Esc>
-map({ "i", "n", "s" }, "<Esc>", function()
+map({ "s" }, "<Esc>", function()
+  vim.snippet.stop()
+  return "<Esc>"
+end, { expr = true, desc = "Escape" })
+
+-- Clear search, stop snippet, clear multicursors with <Esc> (normal mode only)
+map("n", "<Esc>", function()
+  local had_hlsearch = vim.v.hlsearch == 1
   vim.cmd("noh")
   vim.snippet.stop()
+  if had_hlsearch then
+    return ""
+  end
+  if _G.MultiCursor then
+    _G.MultiCursor.clear(0)
+  end
   return "<Esc>"
 end, { expr = true, desc = "Escape" })
 
