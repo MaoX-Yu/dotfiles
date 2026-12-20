@@ -84,12 +84,18 @@ end
 ---@field desc string?
 ---@field expr boolean?
 ---@field nowait boolean?
+---@field remap boolean?
 
 ---Mappings
 ---@param specs mao.pack.map.Spec[]
 function Pack.map(specs)
   for _, spec in ipairs(specs) do
-    vim.keymap.set(spec.mode or "n", spec[1], spec[2], { desc = spec.desc, nowait = spec.nowait, expr = spec.expr })
+    vim.keymap.set(
+      spec.mode or "n",
+      spec[1],
+      spec[2],
+      { desc = spec.desc, nowait = spec.nowait, expr = spec.expr, remap = spec.remap }
+    )
   end
 end
 
