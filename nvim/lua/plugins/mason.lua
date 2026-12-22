@@ -59,5 +59,5 @@ P:add({
 })
 
 P.map({
-  { "<Leader>cm", "<Cmd>Mason<CR>", desc = "Mason" },
+  { "<Leader>cm", "<Cmd>Mason<CR>", desc = "Mason: open" },
 })

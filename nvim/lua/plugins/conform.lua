@@ -44,5 +44,5 @@ P:add({
 })
 
 P.map({
-  { "<Leader>cf", "<Cmd>Format<CR>", desc = "Format" },
+  { "<Leader>cf", "<Cmd>Format<CR>", desc = "Conform: format" },
 })

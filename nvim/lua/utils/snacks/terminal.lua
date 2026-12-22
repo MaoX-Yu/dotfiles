@@ -65,7 +65,7 @@ S.config.style("terminal", {
       end,
       mode = "t",
       expr = true,
-      desc = "Double escape to normal mode",
+      desc = "Terminal: double escape to normal mode",
     },
   },
 })

@@ -11,8 +11,8 @@ P:add({
 
 -- stylua: ignore
 P.map({
-  { "<Leader>Ss", function() require("persistence").load() end, desc = "Restore session for cwd" },
-  { "<Leader>SS", function() require("persistence").select() end, desc = "Select session" },
-  { "<Leader>Sl", function() require("persistence").load({ last = true }) end, desc = "Restore last session" },
-  { "<Leader>Sd", function() require("persistence").stop() end, desc = "Don't save session" },
+  { "<Leader>Ss", function() require("persistence").load() end, desc = "Session: restore for cwd" },
+  { "<Leader>SS", function() require("persistence").select() end, desc = "Session: select" },
+  { "<Leader>Sl", function() require("persistence").load({ last = true }) end, desc = "Session: restore last" },
+  { "<Leader>Sd", function() require("persistence").stop() end, desc = "Session: don't save" },
 })

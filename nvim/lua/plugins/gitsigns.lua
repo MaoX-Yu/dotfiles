@@ -29,56 +29,56 @@ P:add({
               else
                 gitsigns.nav_hunk("next")
               end
-            end, "Next git hunk")
+            end, "Git: next hunk")
             map("n", "[g", function()
               if vim.wo.diff then
                 vim.cmd.normal({ "[c", bang = true })
               else
                 gitsigns.nav_hunk("prev")
               end
-            end, "Prev git hunk")
+            end, "Git: prev hunk")
             map("n", "]G", function()
               gitsigns.nav_hunk("last")
-            end, "Last git hunk")
+            end, "Git: last hunk")
             map("n", "[G", function()
               gitsigns.nav_hunk("first")
-            end, "First git hunk")
+            end, "Git: first hunk")
 
             -- Actions
-            map("n", "<Leader>gh", gitsigns.stage_hunk, "Stage hunk")
-            map("n", "<Leader>gH", gitsigns.stage_buffer, "Stage buffer")
+            map("n", "<Leader>gh", gitsigns.stage_hunk, "Git: stage hunk")
+            map("n", "<Leader>gH", gitsigns.stage_buffer, "Git: stage buffer")
             map("v", "<Leader>gh", function()
               gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-            end, "Stage line")
-            map("n", "<Leader>gr", gitsigns.reset_hunk, "Reset hunk")
-            map("n", "<Leader>gR", gitsigns.reset_buffer, "Reset buffer")
+            end, "Git: stage line")
+            map("n", "<Leader>gr", gitsigns.reset_hunk, "Git: reset hunk")
+            map("n", "<Leader>gR", gitsigns.reset_buffer, "Git: reset buffer")
             map("v", "<Leader>gr", function()
               gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-            end, "Reset line")
+            end, "Git: reset line")
 
-            map("n", "<Leader>gp", gitsigns.preview_hunk, "Preview hunk")
-            map("n", "<Leader>gi", gitsigns.preview_hunk_inline, "Preview hunk inline")
+            map("n", "<Leader>gp", gitsigns.preview_hunk, "Git: preview hunk")
+            map("n", "<Leader>gi", gitsigns.preview_hunk_inline, "Git: preview hunk inline")
 
             map("n", "<Leader>gb", function()
               gitsigns.blame_line({ full = true })
-            end, "Blame line")
+            end, "Git: blame line")
 
-            map("n", "<Leader>gd", gitsigns.diffthis, "Diff")
+            map("n", "<Leader>gd", gitsigns.diffthis, "Git: diff")
             map("n", "<Leader>gD", function()
               gitsigns.diffthis("~")
-            end, "Diff HEAD")
+            end, "Git: diff head")
 
-            map("n", "<Leader>gq", gitsigns.setqflist, "Set quickfix (Buffer)")
+            map("n", "<Leader>gq", gitsigns.setqflist, "Git: set quickfix (buffer)")
             map("n", "<Leader>gQ", function()
               gitsigns.setqflist("all")
-            end, "Set quickfix")
+            end, "Git: set quickfix")
 
             -- Toggles
-            map("n", "<Leader>gl", gitsigns.toggle_current_line_blame, "Toggle blame line")
-            map("n", "<Leader>gw", gitsigns.toggle_word_diff, "Toggle word diff")
+            map("n", "<Leader>gl", gitsigns.toggle_current_line_blame, "Git: toggle blame line")
+            map("n", "<Leader>gw", gitsigns.toggle_word_diff, "Git: toggle word diff")
 
             -- Text object
-            map({ "o", "x" }, "ih", gitsigns.select_hunk, "GitSigns select hunk")
+            map({ "o", "x" }, "ih", gitsigns.select_hunk, "Git: select hunk")
           end,
         })
       end,

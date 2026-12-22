@@ -91,7 +91,7 @@ local defaults = {
           function(self)
             run_scratch(self)
           end,
-          desc = "Source buffer",
+          desc = "Scratch: source buffer",
           mode = { "n", "x" },
         },
       },
@@ -246,7 +246,7 @@ function M.open(opts)
       vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(opts.template, "\n"))
     end
     opts.win.keys = opts.win.keys or {}
-    opts.win.keys.reset = { "R", reset, desc = "Reset buffer" }
+    opts.win.keys.reset = { "R", reset, desc = "Scratch: reset buffer" }
     if is_new then
       reset()
     end

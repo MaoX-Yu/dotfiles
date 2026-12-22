@@ -110,10 +110,10 @@ P:add({
 
         -- stylua: ignore
         P.map({
-          { "<C-a>", function() return dial(true) end, expr = true, desc = "Increment", mode = {"n", "v"} },
-          { "<C-x>", function() return dial(false) end, expr = true, desc = "Decrement", mode = {"n", "v"} },
-          { "g<C-a>", function() return dial(true, true) end, expr = true, desc = "Increment", mode = {"n", "v"} },
-          { "g<C-x>", function() return dial(false, true) end, expr = true, desc = "Decrement", mode = {"n", "v"} },
+          { "<C-a>", function() return dial(true) end, expr = true, desc = "Dial: increment", mode = {"n", "v"} },
+          { "<C-x>", function() return dial(false) end, expr = true, desc = "Dial: decrement", mode = {"n", "v"} },
+          { "g<C-a>", function() return dial(true, true) end, expr = true, desc = "Dial: increment", mode = {"n", "v"} },
+          { "g<C-x>", function() return dial(false, true) end, expr = true, desc = "Dial: decrement", mode = {"n", "v"} },
         })
       end,
     },

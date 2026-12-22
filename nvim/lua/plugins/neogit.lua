@@ -17,5 +17,5 @@ P:add({
 })
 
 P.map({
-  { "<Leader>gg", "<Cmd>Neogit<CR>", desc = "Neogit" },
+  { "<Leader>gg", "<Cmd>Neogit<CR>", desc = "Neogit: open" },
 })

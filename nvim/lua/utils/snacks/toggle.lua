@@ -35,8 +35,8 @@ local defaults = {
     disabled = "yellow",
   },
   wk_desc = {
-    enabled = "Disable ",
-    disabled = "Enable ",
+    enabled = "Toggle: disable ",
+    disabled = "Toggle: enable ",
   },
 }
 
@@ -119,7 +119,7 @@ function Toggle:map(keys, opts)
   opts = opts or {}
   local mode = opts.mode or "n"
   opts.mode = nil
-  opts.desc = opts.desc or ("Toggle " .. self.opts.name)
+  opts.desc = opts.desc or ("Toggle: " .. self.opts.name:lower())
   self.opts.map(mode, keys, function()
     self:toggle()
   end, opts)
@@ -146,7 +146,7 @@ function Toggle:_wk(keys, mode)
       end,
       desc = function()
         local key = self:get() and "enabled" or "disabled"
-        return (type(self.opts.wk_desc) == "string" and self.opts.wk_desc or self.opts.wk_desc[key]) .. self.opts.name
+        return (type(self.opts.wk_desc) == "string" and self.opts.wk_desc or self.opts.wk_desc[key]) .. self.opts.name:lower()
       end,
     },
   })

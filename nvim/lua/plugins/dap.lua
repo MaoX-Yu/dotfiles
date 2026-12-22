@@ -50,23 +50,23 @@ P:add({
 
         -- stylua: ignore
         P.map({
-          { "<Leader>dB", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Breakpoint condition" },
-          { "<Leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle breakpoint" },
-          { "<Leader>dc", function() require("dap").continue() end, desc = "Run/Continue" },
-          { "<Leader>da", function() require("dap").continue({ before = get_args }) end, desc = "Run with args" },
-          { "<Leader>dC", function() require("dap").run_to_cursor() end, desc = "Run to cursor" },
-          { "<Leader>dg", function() require("dap").goto_() end, desc = "Go to line (no execute)" },
-          { "<Leader>di", function() require("dap").step_into() end, desc = "Step into" },
-          { "<Leader>dj", function() require("dap").down() end, desc = "Down" },
-          { "<Leader>dk", function() require("dap").up() end, desc = "Up" },
-          { "<Leader>dl", function() require("dap").run_last() end, desc = "Run last" },
-          { "<Leader>do", function() require("dap").step_out() end, desc = "Step out" },
-          { "<Leader>dO", function() require("dap").step_over() end, desc = "Step over" },
-          { "<Leader>dP", function() require("dap").pause() end, desc = "Pause" },
-          { "<Leader>dr", function() require("dap").repl.toggle() end, desc = "Toggle REPL" },
-          { "<Leader>ds", function() require("dap").session() end, desc = "Session" },
-          { "<Leader>dt", function() require("dap").terminate() end, desc = "Terminate" },
-          { "<Leader>dw", function() require("dap.ui.widgets").hover() end, desc = "Widgets" },
+          { "<Leader>dB", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "DAP: breakpoint condition" },
+          { "<Leader>db", function() require("dap").toggle_breakpoint() end, desc = "DAP: toggle breakpoint" },
+          { "<Leader>dc", function() require("dap").continue() end, desc = "DAP: run/continue" },
+          { "<Leader>da", function() require("dap").continue({ before = get_args }) end, desc = "DAP: run with args" },
+          { "<Leader>dC", function() require("dap").run_to_cursor() end, desc = "DAP: run to cursor" },
+          { "<Leader>dg", function() require("dap").goto_() end, desc = "DAP: go to line (no execute)" },
+          { "<Leader>di", function() require("dap").step_into() end, desc = "DAP: step into" },
+          { "<Leader>dj", function() require("dap").down() end, desc = "DAP: down" },
+          { "<Leader>dk", function() require("dap").up() end, desc = "DAP: up" },
+          { "<Leader>dl", function() require("dap").run_last() end, desc = "DAP: run last" },
+          { "<Leader>do", function() require("dap").step_out() end, desc = "DAP: step out" },
+          { "<Leader>dO", function() require("dap").step_over() end, desc = "DAP: step over" },
+          { "<Leader>dP", function() require("dap").pause() end, desc = "DAP: pause" },
+          { "<Leader>dr", function() require("dap").repl.toggle() end, desc = "DAP: toggle repl" },
+          { "<Leader>ds", function() require("dap").session() end, desc = "DAP: session" },
+          { "<Leader>dt", function() require("dap").terminate() end, desc = "DAP: terminate" },
+          { "<Leader>dw", function() require("dap.ui.widgets").hover() end, desc = "DAP: widgets" },
         })
       end,
     },
@@ -91,8 +91,8 @@ P:add({
 
         -- stylua: ignore
         P.map({
-          { "<Leader>du", function() require("dapui").toggle({}) end, desc = "Dap UI" },
-          { "<Leader>de", function() require("dapui").eval() end, desc = "Eval", mode = { "n", "x" } },
+          { "<Leader>du", function() require("dapui").toggle({}) end, desc = "DAP: toggle ui" },
+          { "<Leader>de", function() require("dapui").eval() end, desc = "DAP: eval", mode = { "n", "x" } },
         })
       end,
     },

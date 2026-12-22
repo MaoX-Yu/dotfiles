@@ -23,7 +23,7 @@ au("FileType", {
       end, {
         buffer = ev.buf,
         silent = true,
-        desc = "Quit buffer",
+        desc = "Buffer: quit",
       })
     end)
   end,

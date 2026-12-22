@@ -79,13 +79,13 @@ local defaults = {
         edge = false, -- inner scope
         cursor = false,
         treesitter = { blocks = { enabled = false } },
-        desc = "inner scope",
+        desc = "Scope: inner",
       },
       ai = {
         cursor = false,
         min_size = 2, -- minimum size of the scope
         treesitter = { blocks = { enabled = false } },
-        desc = "full scope",
+        desc = "Scope: full",
       },
     },
     ---@type table<string, mao.snacks.scope.Jump|{desc?:string}|false>
@@ -96,7 +96,7 @@ local defaults = {
         cursor = false,
         edge = true,
         treesitter = { blocks = { enabled = false } },
-        desc = "jump to top edge of scope",
+        desc = "Scope: jump to top edge",
       },
       ["]i"] = {
         min_size = 1, -- allow single line scopes
@@ -104,7 +104,7 @@ local defaults = {
         cursor = false,
         edge = true,
         treesitter = { blocks = { enabled = false } },
-        desc = "jump to bottom edge of scope",
+        desc = "Scope: jump to bottom edge",
       },
     },
   },
