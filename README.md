@@ -17,7 +17,6 @@
 - Neovim
 - Nushell
 - Powershell
-- Rio
 - Starship
 - Tmux
 - Vim
