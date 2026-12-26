@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0. See ATTRIBUTION.md.
 ---@class mao.snacks.animate
 ---@overload fun(from: number, to: number, cb: mao.snacks.animate.cb, opts?: mao.snacks.animate.Opts): mao.snacks.animate.Animation
@@ -67,6 +67,7 @@ local active = setmetatable({}, { __mode = "v" })
 ---@field id number|string unique identifier
 ---@field opts mao.snacks.animate.Opts
 ---@field easing mao.snacks.animate.easing.Fn
+---@field duration number planned time between the first and last frame in ms
 ---@field timer? uv.uv_timer_t
 ---@field steps? number[]
 ---@field _step? number
@@ -102,6 +103,7 @@ end
 ---@param cb mao.snacks.animate.cb
 function Animation:start(from, to, cb)
   self:stop()
+  self.duration = 0
   if from == to then
     cb(from, { anim = self, prev = from, done = true })
     return self
@@ -144,6 +146,7 @@ function Animation:start(from, to, cb)
     table.insert(self.steps, value)
   end
   self._step = 0
+  self.duration = step_duration * (step_count - 1)
   active[self.id] = self
   self.timer = assert(uv.new_timer())
   self.timer:start(0, step_duration, function()

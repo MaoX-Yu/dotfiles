@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0. See ATTRIBUTION.md.
 ---@class mao.utils.snacks.KeyValue
 ---@field data table<string, number>

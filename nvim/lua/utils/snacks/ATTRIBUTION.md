@@ -3,8 +3,8 @@
 The source files in this directory are a trimmed and modified copy of selected
 modules from [folke/snacks.nvim](https://github.com/folke/snacks.nvim).
 
-- Upstream version: `2.31.0`
-- Upstream commit: `882c996cf28183f4d63640de0b4c02ec886d01f2`
+- Upstream version: `2.32.0`
+- Upstream commit: `f0b53692ffae53647b2cfd2627e8d9254994fa04`
 - License: Apache License 2.0, reproduced in [LICENSE](LICENSE)
 
 ## Local changes
@@ -18,6 +18,7 @@ modules from [folke/snacks.nvim](https://github.com/folke/snacks.nvim).
   with a small local runner.
 - Kept notification delivery on Neovim's native `vim.notify`.
 - Dropped compatibility branches for Neovim versions older than 0.12.
+- Kept only the legacy LSP client `wrap` adapter from `util/lsp.lua`.
 
 `animate/easing.lua` also retains its embedded BSD-licensed easing equations
 notice from its upstream source.

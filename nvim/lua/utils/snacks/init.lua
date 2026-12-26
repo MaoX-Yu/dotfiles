@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0. See ATTRIBUTION.md.
 ---@class mao.utils.snacks
 local config = require("utils.snacks.config")
@@ -12,11 +12,11 @@ setmetatable(M, {
 })
 
 M.config = config
-M.version = "2.31.0-cropped"
+M.version = "2.32.0-cropped"
 M.upstream = {
   repository = "https://github.com/folke/snacks.nvim",
-  version = "2.31.0",
-  commit = "882c996cf28183f4d63640de0b4c02ec886d01f2",
+  version = "2.32.0",
+  commit = "f0b53692ffae53647b2cfd2627e8d9254994fa04",
 }
 M.did_setup = false
 

@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0 for the Snacks wrapper. See ATTRIBUTION.md. The BSD easing notice below remains in effect.
 -- https://github.com/EmmanuelOga/easing/blob/master/lib/easing.lua
 --

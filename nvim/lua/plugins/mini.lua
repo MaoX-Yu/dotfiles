@@ -78,14 +78,14 @@ P:add({
             function()
               MiniFiles.open(vim.api.nvim_buf_get_name(0))
             end,
-            desc = "Files: file explorer",
+            desc = "Files: explorer",
           },
           {
             "<Leader>E",
             function()
               MiniFiles.open()
             end,
-            desc = "Files: file explorer (cwd)",
+            desc = "Files: explorer (cwd)",
           },
         })
       end,

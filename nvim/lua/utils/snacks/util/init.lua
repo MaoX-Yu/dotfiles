@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0. See ATTRIBUTION.md.
 ---@class mao.snacks.util
 ---@field spawn mao.snacks.spawn
@@ -19,6 +19,12 @@ M.meta = {
 }
 
 M.is_win = jit.os:find("Windows")
+M.uri = vim.uri
+  or {
+    from_buf = vim.uri_from_bufnr,
+    from_fname = vim.uri_from_fname,
+    to_fname = vim.uri_to_fname,
+  }
 
 local uv = vim.uv or vim.loop
 local key_cache = {} ---@type table<string, string>

@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0. See ATTRIBUTION.md.
 ---@class mao.snacks.rename
 local M = {}
@@ -90,15 +90,16 @@ end
 ---@param to string
 ---@param rename? fun()
 function M.on_rename_file(from, to, rename)
+  local uri = S.util.uri
   local changes = { files = { {
-    oldUri = vim.uri_from_fname(from),
-    newUri = vim.uri_from_fname(to),
+    oldUri = uri.from_fname(from),
+    newUri = uri.from_fname(to),
   } } }
 
-  local clients = (vim.lsp.get_clients or vim.lsp.get_active_clients)()
+  local clients = vim.tbl_map(S.util.lsp.wrap, (vim.lsp.get_clients or vim.lsp.get_active_clients)())
   for _, client in ipairs(clients) do
-    if client.supports_method("workspace/willRenameFiles") then
-      local resp = client.request_sync("workspace/willRenameFiles", changes, 1000, 0)
+    if client:supports_method("workspace/willRenameFiles") then
+      local resp = client:request_sync("workspace/willRenameFiles", changes, 1000, 0)
       if resp and resp.result ~= nil then
         vim.lsp.util.apply_workspace_edit(resp.result, client.offset_encoding)
       end
@@ -110,8 +111,8 @@ function M.on_rename_file(from, to, rename)
   end
 
   for _, client in ipairs(clients) do
-    if client.supports_method("workspace/didRenameFiles") then
-      client.notify("workspace/didRenameFiles", changes)
+    if client:supports_method("workspace/didRenameFiles") then
+      client:notify("workspace/didRenameFiles", changes)
     end
   end
 end

@@ -1,4 +1,4 @@
--- Adapted from folke/snacks.nvim v2.31.0 (882c996c); modified locally.
+-- Adapted from folke/snacks.nvim v2.32.0 (f0b5369); modified locally.
 -- Apache-2.0. See ATTRIBUTION.md.
 local M = {}
 
@@ -33,10 +33,10 @@ function M.merge(...)
 end
 
 ---Resolve a feature's defaults with the user configuration and per-call options.
----@generic T: table
+---@generic T
 ---@param name string
 ---@param defaults T
----@param ... T[]
+---@param ... T?
 ---@return T
 function M.get(name, defaults, ...)
   local merged = { vim.deepcopy(defaults), vim.deepcopy(values[name] or {}) }
